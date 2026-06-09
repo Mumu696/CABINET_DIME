@@ -1,0 +1,164 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription - BELLSANTE-CARE{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-geosearch@3.0.0/dist/geosearch.css" />
+{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <img src="{{ asset('images/logo1.png') }}" alt="BELLSANTE-CARE" style="height: 60px;">
+                        <h2 class="mt-4">Créer un compte</h2>
+                    </div>
+
+                    {{ form_start(registrationForm, {'attr': {'class': 'mt-4', 'id': 'registration-form'}}) }}
+                        <div class="row">
+                            <div class="col-md-4 mb-4">
+                                {{ form_row(registrationForm.civilite, {
+                                    'label': 'Civilité',
+                                    'attr': {'class': 'form-control-lg'},
+                                    'placeholder': 'Choisissez...'
+                                }) }}
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                {{ form_row(registrationForm.firstName, {
+                                    'label': 'Prénom',
+                                    'attr': {'class': 'form-control-lg'}
+                                }) }}
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                {{ form_row(registrationForm.lastName, {
+                                    'label': 'Nom',
+                                    'attr': {'class': 'form-control-lg'}
+                                }) }}
+                            </div>
+                        </div>
+
+                        {{ form_row(registrationForm.email, {
+                            'label': 'Email',
+                            'attr': {'class': 'form-control-lg mb-4'}
+                        }) }}
+
+                        <div class="row">
+                            <div class="col-md-4 mb-4">
+                                {{ form_row(registrationForm.codePostal, {
+                                    'label': 'Code postal',
+                                    'attr': {
+                                        'class': 'form-control-lg',
+                                        'id': 'postal-code'
+                                    }
+                                }) }}
+                            </div>
+                            <div class="col-md-8 mb-4">
+                                <div class="form-group">
+                                    <label for="address-autocomplete">Adresse</label>
+                                    <input type="text" 
+                                           id="address-autocomplete" 
+                                           class="form-control form-control-lg" 
+                                           placeholder="Commencez à taper votre adresse...">
+                                    <div id="map" style="height: 200px; margin-top: 10px; display: none;"></div>
+                                </div>
+                                {{ form_widget(registrationForm.adresse, {
+                                    'attr': {
+                                        'class': 'form-control-lg',
+                                        'id': 'full-address',
+                                        'hidden': 'hidden'
+                                    }
+                                }) }}
+                                {{ form_widget(registrationForm.latitude, {
+                                    'attr': {
+                                        'id': 'latitude',
+                                        'hidden': 'hidden'
+                                    }
+                                }) }}
+                                {{ form_widget(registrationForm.longitude, {
+                                    'attr': {
+                                        'id': 'longitude',
+                                        'hidden': 'hidden'
+                                    }
+                                }) }}
+                            </div>
+                        </div>
+
+                        {{ form_row(registrationForm.plainPassword, {
+                            'label': 'Mot de passe',
+                            'attr': {'class': 'form-control-lg mb-4'},
+                            'help': 'Minimum 8 caractères'
+                        }) }}
+
+                        <div class="form-check mb-4">
+                            {{ form_row(registrationForm.agreeTerms, {
+                                'label': 'J\'accepte les conditions d\'utilisation',
+                                'attr': {'class': 'form-check-input'}
+                            }) }}
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100 py-3">
+                            <i class="fas fa-user-plus me-2"></i> S'inscrire
+                        </button>
+                    {{ form_end(registrationForm) }}
+
+                    <hr class="my-4">
+
+                    <div class="text-center">
+                        <p class="mb-0">Déjà un compte ? <a href="{{ path('app_login') }}" class="fw-bold">Se connecter</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-geosearch@3.0.0/dist/geosearch.umd.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialisation de la carte
+            const map = L.map('map').setView([48.8566, 2.3522], 13);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Configuration de l'autocomplétion
+            const searchControl = new GeoSearch.GeoSearchControl({
+                provider: new GeoSearch.OpenStreetMapProvider(),
+                style: 'bar',
+                showMarker: true,
+                showPopup: false,
+                autoClose: true,
+                retainZoomLevel: false,
+                animateZoom: true,
+                keepResult: true,
+                searchLabel: 'Entrez votre adresse',
+            });
+
+            map.addControl(searchControl);
+
+            // Gestion des événements
+            map.on('geosearch/showlocation', function(result) {
+                document.getElementById('full-address').value = result.location.label;
+                document.getElementById('postal-code').value = result.location.raw.postalcode || '';
+                document.getElementById('latitude').value = result.location.y;
+                document.getElementById('longitude').value = result.location.x;
+                document.getElementById('map').style.display = 'block';
+            });
+
+            // Afficher la carte quand on clique sur le champ d'adresse
+            document.getElementById('address-autocomplete').addEventListener('focus', function() {
+                document.getElementById('map').style.display = 'block';
+                map.invalidateSize();
+            });
+        });
+    </script>
+{% endblock %}

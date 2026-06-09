@@ -1,0 +1,8 @@
+<h3>Nouvelle demande de rendez-vous</h3>
+
+<p><strong>Nom :</strong> {{ data.nom }}</p>
+<p><strong>Email :</strong> {{ data.email }}</p>
+<p><strong>Téléphone :</strong> {{ data.telephone ?? 'Non renseigné' }}</p>
+<p><strong>Prestation :</strong> {{ data.prestation }}</p>
+<p><strong>Date souhaitée :</strong> {{ data.date|date('d/m/Y') }}</p>
+<p><strong>Message :</strong> {{ data.message ?? 'Aucun message supplémentaire' }}</p>

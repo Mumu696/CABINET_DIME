@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CABINET MAITRE DIME - Avocat</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --light-color: #f8f9fa;
+        }
+        
+        /* Header styles */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand img {
+            height: 50px;
+            transition: all 0.3s;
+        }
+        
+        .navbar-brand img:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-link {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--secondary-color);
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .btn-rdv {
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-rdv:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Hero section */
+        .hero-section {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), 
+                        url('{{ asset("build/images/law-bg.jpg") }}');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+        
+        /* General styles */
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 50px;
+            position: relative;
+            text-align: center;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: var(--secondary-color);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .prestation-card {
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .prestation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .prestation-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+        
+        .contact-info {
+            background-color: var(--light-color);
+            padding: 3rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3rem 0 0;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+            color: white;
+            margin-right: 10px;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            text-decoration: none;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            text-decoration: none;
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 30px;
+        }
+
+        .rdv-section {
+            background-color: var(--light-color);
+            border-radius: 10px;
+            padding: 3rem;
+        }
+
+        .rdv-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .form-control {
+            border: 1px solid #e1e5ee;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            border-radius: 8px;
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.25rem rgba(231, 76, 60, 0.25);
+        }
+
+        label {
+            font-weight: 500;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .btn-submit {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .rdv-section {
+                padding: 2rem 1rem;
+            }
+            
+            .rdv-form {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Style pour la section équipe */
+.team-section {
+    background-color: #f8f9fa;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: auto;
+    opacity: 1;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-size: 1.5rem;
+}
+
+/* Animation douce pour le carrousel */
+.carousel-item {
+    transition: transform 0.6s ease-in-out;
+}
+
+/* Style pour les images */
+.img-fluid {
+    max-width: 100%;
+    height: auto;
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- Header with Navigation -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container">
+                <a class="navbar-brand" href="logo">
+                    <img src="{{ asset('build/images/logo3.png') }}" alt="CABINET NGUEND-DIME & ASSOCIES class="d-block w-30" style="height: 130px;">
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#home">Accueil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#team">Notre Cabinet</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#services">Prestations</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contact</a>
+                        </li>
+                        <li class="nav-item ms-lg-3">
+                            <a class="nav-link btn btn-rdv" href="#rdv">Prendre RDV</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Full-width Carousel Section -->
+    <section class="container-fluid px-0 mb-5">
+        <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="{{ asset('build/images/carousel_acceuil/DSC_0009.JPG') }}" class="d-block w-100" alt="Service médical" style="height: 900px; width: auto; border: 2px solid #e74c3c;">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ asset('build/images/carousel_acceuil/DSC_0010.JPG') }}" class="d-block w-100" alt="Professionnels" style="height: 900px; width: auto; border: 2px solid #e74c3c;">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ asset('build/images/carousel_acceuil/DSC_0013.JPG') }}" class="d-block w-100" alt="Équipement moderne" style="height: 900px; width: auto; border: 2px solid #e74c3c;">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ asset('build/images/carousel_acceuil/DSC_0016.JPG') }}" class="d-block w-100" alt="Équipement moderne" style="height: 900px; width: auto; border: 2px solid #e74c3c;">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ asset('build/images/carousel_acceuil/DSC_0021.JPG') }}" class="d-block w-100" alt="Équipement moderne" style="height: 900px; width: auto; border: 2px solid #e74c3c;">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ asset('build/images/carousel_acceuil/DSC_0023.JPG') }}" class="d-block w-100" alt="Équipement moderne" style="height: 900px; width: auto; border: 2px solid #e74c3c;">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ asset('build/images/carousel_acceuil/DSC_0024.JPG') }}" class="d-block w-100" alt="Équipement moderne" style="height: 900px; width: auto; border: 2px solid #e74c3c;">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ asset('build/images/carousel_acceuil/DSC_0026.JPG') }}" class="d-block w-100" alt="Équipement moderne" style="height: 900px; width: auto; border: 2px solid #e74c3c;">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ asset('build/images/carousel_acceuil/DSC_0028.JPG') }}" class="d-block w-100" alt="Équipement moderne" style="height: 900px; width: auto; border: 2px solid #e74c3c;">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ asset('build/images/carousel_acceuil/DSC_0029.JPG') }}" class="d-block w-100" alt="Équipement moderne" style="height: 900px; width: auto; border: 2px solid #e74c3c;">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ asset('build/images/carousel_acceuil/DSC_0030.JPG') }}" class="d-block w-100" alt="Équipement moderne" style="height: 900px; width: auto; border: 2px solid #e74c3c;">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ asset('build/images/carousel_acceuil/DSC_0031.JPG') }}" class="d-block w-100" alt="Équipement moderne" style="height: 900px; width: auto; border: 2px solid #e74c3c;">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ asset('build/images/carousel_acceuil/DSC_0032.JPG') }}" class="d-block w-100" alt="Équipement moderne" style="height: 900px; width: auto; border: 2px solid #e74c3c;">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ asset('build/images/carousel_acceuil/DSC_0033.JPG') }}" class="d-block w-100" alt="Équipement moderne" style="height: 900px; width: auto; border: 2px solid #e74c3c;">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ asset('build/images/carousel_acceuil/DSC_0034.JPG') }}" class="d-block w-100" alt="Équipement moderne" style="height: 900px; width: auto; border: 2px solid #e74c3c;">
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ asset('build/images/carousel_acceuil/DSC_0038.JPG') }}" class="d-block w-100" alt="Équipement moderne" style="height: 900px; width: auto; border: 2px solid #e74c3c;">
+                </div>
+            </div>
+            <a class="carousel-control-prev" href="#mainCarousel" role="button" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="sr-only">Précédent</span>
+            </a>
+            <a class="carousel-control-next" href="#mainCarousel" role="button" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="sr-only">Suivant</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <h1 class="hero-title">CABINET NGUEND-DIME & ASSOCIES</h1>
+            <p class="hero-subtitle">AVOCATS AU BARREAU DU CAMEROUN</p>
+            <a href="#contact" class="btn btn-light btn-lg">Nous contacter</a>
+        </div>
+    </section>
+
+    <section class="team-section py-5" id="team">
+    <div class="container">
+        <h2 class="section-title">ALBERT B. NGUEND DIME</h2>
+        <p class="text-center hero-subtitle">Avocat</p>
+        <p class="text-center">Albert B. Nguend DIME, Managing Partner et co-fondateur du Cabinet NGUEND DIME & Associés, est un Avocat reconnu en Droit de l'Entreprise (Secteur Financier) et un spécialiste du Conseil et Contentieux en Droit des affaires et de la Finance en Afrique (Zone OHADA).
+
+Il a également une solide expérience dans le domaine du droit Pénal des Affaires, du droit des contrats et projets internationaux, du droit des marchés financiers et des opérations d'émissions obligataires.
+
+Sa connaissance du droit OHADA ainsi que sa passion pour l'investissement dans le continent l'ont conduit avec des partenaires européens à créer l'organisation Cameroun Entreprise Développement (CED) qu'il dirige en réseau sur plusieurs pays francophone d'Afrique, du proche et Moyen Orient.
+
+Son Cabinet d'Avocat est engagé à des normes éthiques les plus élevées et entend prendre un rôle de leadership dans la profession juridique en Afrique, tout en s'impliquant activement dans les organisations commerciales et communautaires à l'effet de maintenir une visibilité accrue comme Avocats / Conseils juridiques.
+
+Soudé autour d'une équipe de 05 Avocats de formation complémentaire et de culture bilingue d'Anglais (Common Law) et Français, le Cabinet offre une garantie sûre d'assistance aux investisseurs et opérateurs économiques.</p>
+        <img src="{{ asset('build/images/responsable/DSC_0020.JPG') }}" class="d-block w-100" alt="" style="height: 500px; width: 100; border: 2px solid #e74c3c;">
+    </div>
+
+    <div class="container mt-5">
+        <div class="row">
+            <!-- Photo à gauche -->
+            <div class="col-md-6 text-center">
+                <h2 class="section-title">GUY LANDRY N. MELONE</h2>
+                <p class="hero-subtitle">Juriste</p>
+                <img src="{{ asset('build/images/responsable/DSC_0040.JPG') }}" class="img-fluid" alt="" style="height: 300px; width: 350px; border: 2px solid #e74c3c;">
+            </div>
+            
+            <!-- Photo à droite -->
+            <div class="col-md-6 text-center">
+                <h2 class="section-title">CHRISTELLE ELESSA NGUIMOUT</h2>
+                <p class="hero-subtitle">Avocate Stagiaire</p>
+                <img src="{{ asset('build/images/responsable/DSC_0039.JPG') }}" class="img-fluid" alt="" style="height: 300px; width: 300; border: 2px solid #e74c3c;">
+            </div>
+        </div>
+    </div>
+</section>
+
+        <!-- Services Section -->
+        <section class="services-section py-5" id="services">
+            <h2 class="section-title">Nos Prestations</h2>
+            <div class="row">
+                {% for prestation in prestations %}
+                    <div class="col-md-4">
+                        <div class="card prestation-card h-100">
+                            <div class="card-body text-center">
+                                <div class="prestation-icon">
+                                    <i class="fas {{ prestation.icon }}"></i>
+                                </div>
+                                <h3>{{ prestation.title }}</h3>
+                                <p class="card-text">{{ prestation.description }}</p>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section py-5" id="contact">
+            <div class="contact-info">
+                <h2 class="section-title">Nous contacter</h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4><i class="fas fa-map-marker-alt me-2"></i> Adresse</h4>
+                        <p>{{ contact.address }}</p>
+                        
+                        <h4 class="mt-4"><i class="fas fa-phone me-2"></i> Téléphone</h4>
+                        <p>{{ contact.phone }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h4><i class="fas fa-envelope me-2"></i> Email</h4>
+                        <p>{{ contact.email }}</p>
+                        
+                        <h4 class="mt-4"><i class="fas fa-clock me-2"></i> Horaires</h4>
+                        <p>{{ contact.hours|nl2br }}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointment Section -->
+        <section class="rdv-section py-5" id="rdv">
+            <h2 class="section-title">Prendre un rendez-vous</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    {{ form_start(rdvForm) }}
+                    <div class="row">
+                        <div class="col-md-6">
+                           <div class="form-group">
+                                    {{ form_label(rdvForm.nom) }}
+                                    {{ form_widget(rdvForm.nom, {'attr': {'class': 'form-control'}}) }}
+                                </div>
+                                <div class="form-group">
+                                    {{ form_label(rdvForm.prenom) }}
+                                    {{ form_widget(rdvForm.prenom, {'attr': {'class': 'form-control'}}) }}
+                                </div>
+                                <div class="form-group">
+                                    {{ form_label(rdvForm.email) }}
+                                    {{ form_widget(rdvForm.email, {'attr': {'class': 'form-control'}}) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form_label(rdvForm.telephone) }}
+                                    {{ form_widget(rdvForm.telephone, {'attr': {'class': 'form-control'}}) }}
+                                </div>
+                                <div class="form-group">
+                                    {{ form_label(rdvForm.prestation) }}
+                                    {{ form_widget(rdvForm.prestation, {'attr': {'class': 'form-control'}}) }}
+                                </div>
+                                <div class="form-group">
+                                    {{ form_label(rdvForm.date) }}
+                                    {{ form_widget(rdvForm.date, {'attr': {'class': 'form-control'}}) }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            {{ form_label(rdvForm.message) }}
+                            {{ form_widget(rdvForm.message, {'attr': {'class': 'form-control', 'rows': 4}}) }}
+                        </div>
+                        <div class="text-center mt-4">
+                            {{ form_widget(rdvForm.envoyer, {'attr': {'class': 'btn btn-submit'}}) }}
+                        </div>
+                        {{ form_end(rdvForm) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Testimonials Section -->
+        <section class="avis-section py-5 bg-light">
+            <div class="container">
+                <h2 class="section-title">Avis de nos clients</h2>
+                <div class="row">
+                    {% for avis in avis %}
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        {% for i in 1..5 %}
+                                            <i class="fas fa-star {{ i <= avis.note ? 'text-warning' : 'text-secondary' }}"></i>
+                                        {% endfor %}
+                                    </div>
+                                    <p class="card-text">"{{ avis.commentaire }}"</p>
+                                </div>
+                                <div class="card-footer bg-white">
+                                    <strong>{{ avis.nom }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+                <button class="btn btn-outline-primary" type="button" data-bs-toggle="modal" data-bs-target="#avisModal">
+                Laisser un avis
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Modal pour les avis -->
+<div class="modal fade" id="avisModal" tabindex="-1" aria-labelledby="avisModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="avisModalLabel">Donnez votre avis</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+            {% if avisForm is defined %}
+                {{ form_start(avisForm) }}
+                <div class="mb-3">
+                    {{ form_row(avisForm.nom) }}
+                </div>
+                <div class="mb-3">
+                    {{ form_row(avisForm.note) }}
+                </div>
+                <div class="mb-3">
+                    {{ form_row(avisForm.commentaire) }}
+                </div>
+                <div class="text-center">
+                    {{ form_row(avisForm.submit, {'attr': {'class': 'btn btn-primary'}}) }}
+                </div>
+                {{ form_end(avisForm) }}
+                {% else %}
+                    <p class="text-danger">Le formulaire d'avis n'est pas disponible pour le moment.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <img src="{{ asset('build/images/logo3.png') }}" alt="CABINET MAITRE DIME" class="mb-3" style="height: 90px;">
+                    <p>Expertise juridique à votre service depuis 2008.</p>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>Liens utiles</h5>
+                    <ul class="footer-links">
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#team">Notre Cabinet</a></li>
+                        <li><a href="#services">Prestations</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Mentions légales</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5>Nous suivre</h5>
+                    <div class="social-links mb-3">
+                        <a href="https://whatsapp.com" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://snapchat.com" target="_blank"><i class="fab fa-snapchat-ghost"></i></a>
+                        <a href="https://x.com" target="_blank"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                    <div>
+                        <a href="#contact" class="btn btn-outline-light">Nous contacter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center copyright">
+                <p class="mb-0">&copy; {{ "now"|date("Y") }} CABINET MAITRE DIME - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
