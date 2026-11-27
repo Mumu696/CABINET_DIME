@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cabinet Dime, cabinet d'avocats à Douala : droit des affaires, droit du travail, droit foncier, contentieux.">
+    <title>Cabinet Dime – Avocats et conseils juridiques</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- defer : le JavaScript s'exécute quand tout le HTML est chargé -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- ========== EN-TÊTE ========== -->
+    <header id="entete">
+        <div class="logo">
+            <span class="symbole">⚖</span>
+            <span>Cabinet <strong>Dime</strong></span>
+        </div>
+
+        <!-- Bouton « hamburger » : visible seulement sur téléphone -->
+        <button id="bouton-menu" class="bouton-menu" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+
+        <nav>
+            <ul class="menu" id="menu">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">Le cabinet</a></li>
+                <li><a href="#expertises">Expertises</a></li>
+                <li><a href="#equipe">Équipe</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ========== ACCUEIL (bannière) ========== -->
+        <section id="accueil" class="banniere">
+            <h1>Votre partenaire juridique de confiance</h1>
+            <p id="salutation">Conseil, accompagnement et défense des particuliers et des entreprises.</p>
+            <a href="#contact" class="bouton">Prendre rendez-vous</a>
+        </section>
+
+        <!-- ========== LE CABINET ========== -->
+        <section id="apropos" class="bloc">
+            <h2>Le cabinet</h2>
+            <p>Le Cabinet Dime accompagne ses clients dans toutes les étapes de leur vie juridique : création d'entreprise, contrats, litiges, questions foncières ou familiales.</p>
+            <p>Notre méthode repose sur l'écoute, la clarté et la rigueur. Chaque dossier est suivi personnellement par un avocat, du premier rendez-vous jusqu'à sa conclusion.</p>
+
+            <!-- Les nombres démarrent à 0 : JavaScript les fait monter jusqu'à data-cible -->
+            <div class="chiffres">
+                <div class="chiffre"><span class="compteur" data-cible="15">0</span>ans d'expérience</div>
+                <div class="chiffre"><span class="compteur" data-cible="500" data-suffixe="+">0</span>dossiers traités</div>
+                <div class="chiffre"><span class="compteur" data-cible="3">0</span>langues : français, anglais, pidgin</div>
+            </div>
+        </section>
+
+        <!-- ========== EXPERTISES ========== -->
+        <section id="expertises" class="bloc">
+            <h2>Nos domaines d'expertise</h2>
+
+            <label for="recherche" class="label-recherche">Rechercher un domaine :</label>
+            <input type="search" id="recherche" placeholder="Ex. : terrain, divorce, société…">
+
+            <!-- Vide : les cartes sont créées par JavaScript à partir d'un tableau d'objets -->
+            <div class="cartes" id="liste-expertises"></div>
+            <p id="aucun-resultat" class="aucun-resultat" hidden>Aucun domaine ne correspond à votre recherche.</p>
+        </section>
+
+        <!-- ========== POURQUOI NOUS (aside) ========== -->
+        <aside class="atouts">
+            <h3>Pourquoi choisir le Cabinet Dime ?</h3>
+            <ul>
+                <li>Un avocat dédié à chaque dossier</li>
+                <li>Des honoraires annoncés clairement dès le premier rendez-vous</li>
+                <li>Une réponse sous 48 heures</li>
+                <li>La confidentialité garantie</li>
+            </ul>
+        </aside>
+
+        <!-- ========== ÉQUIPE ========== -->
+        <section id="equipe" class="bloc">
+            <h2>Notre équipe</h2>
+            <div class="cartes">
+                <article class="membre">
+                    <div class="avatar">D</div>
+                    <h3>Me Dime</h3>
+                    <p class="role">Avocat fondateur</p>
+                    <p>Inscrit au Barreau du Cameroun, spécialiste du droit des affaires.</p>
+                </article>
+                <article class="membre">
+                    <div class="avatar">A</div>
+                    <h3>Me Associée</h3>
+                    <p class="role">Avocate associée</p>
+                    <p>Droit de la famille et droit foncier.</p>
+                </article>
+                <article class="membre">
+                    <div class="avatar">J</div>
+                    <h3>Juriste</h3>
+                    <p class="role">Juriste conseil</p>
+                    <p>Droit du travail et accompagnement des entreprises.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========== FAQ (accordéon) ========== -->
+        <section id="faq" class="bloc">
+            <h2>Questions fréquentes</h2>
+            <div class="faq">
+                <div class="question">
+                    <button class="titre-question" aria-expanded="false">Combien coûte une première consultation ?</button>
+                    <div class="reponse">
+                        <p>Le tarif de la première consultation vous est communiqué lors de la prise de rendez-vous. Les honoraires du dossier sont ensuite fixés par écrit avant tout engagement.</p>
+                    </div>
+                </div>
+                <div class="question">
+                    <button class="titre-question" aria-expanded="false">Quels documents dois-je apporter ?</button>
+                    <div class="reponse">
+                        <p>Votre pièce d'identité et tous les documents liés à votre affaire : contrats, courriers, titres fonciers, décisions de justice, échanges de messages.</p>
+                    </div>
+                </div>
+                <div class="question">
+                    <button class="titre-question" aria-expanded="false">Puis-je être conseillé à distance ?</button>
+                    <div class="reponse">
+                        <p>Oui. Les consultations peuvent se faire par téléphone ou par visioconférence, notamment pour les clients résidant hors de Douala.</p>
+                    </div>
+                </div>
+                <div class="question">
+                    <button class="titre-question" aria-expanded="false">Mes informations restent-elles confidentielles ?</button>
+                    <div class="reponse">
+                        <p>Oui. L'avocat est tenu au secret professionnel : tout ce que vous nous confiez reste strictement confidentiel.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CONTACT ========== -->
+        <section id="contact" class="bloc">
+            <h2>Contact et rendez-vous</h2>
+            <div class="contact">
+
+                <div class="coordonnees">
+                    <h3>Nos coordonnées</h3>
+                    <p><strong>Adresse :</strong> Rue (à compléter), Akwa, Douala – Cameroun</p>
+                    <p><strong>Téléphone :</strong> <a href="tel:+237600000000">+237 6 00 00 00 00</a></p>
+                    <p><strong>Email :</strong> <a href="mailto:contact@cabinetdime.cm">contact@cabinetdime.cm</a></p>
+                    <p><strong>Horaires :</strong></p>
+                    <ul>
+                        <li>Lundi – Vendredi : 8 h – 17 h</li>
+                        <li>Samedi : 9 h – 13 h (sur rendez-vous)</li>
+                    </ul>
+                    <!-- JavaScript affiche ici si le cabinet est ouvert en ce moment -->
+                    <p id="statut-ouverture" class="statut"></p>
+                </div>
+
+                <!-- novalidate : c'est notre JavaScript qui vérifie les champs -->
+                <form id="formulaire" novalidate>
+                    <h3>Demande de rendez-vous</h3>
+
+                    <label for="nom">Nom complet :</label>
+                    <input type="text" id="nom" name="nom">
+                    <small class="erreur" id="erreur-nom"></small>
+
+                    <label for="email">Email :</label>
+                    <input type="email" id="email" name="email">
+                    <small class="erreur" id="erreur-email"></small>
+
+                    <label for="telephone">Téléphone :</label>
+                    <input type="tel" id="telephone" name="telephone" placeholder="6XXXXXXXX">
+                    <small class="erreur" id="erreur-telephone"></small>
+
+                    <label for="domaine">Domaine concerné :</label>
+                    <select id="domaine" name="domaine">
+                        <option value="">-- Choisir un domaine --</option>
+                        <!-- les options sont ajoutées par JavaScript -->
+                    </select>
+                    <small class="erreur" id="erreur-domaine"></small>
+
+                    <label for="message">Décrivez brièvement votre situation :</label>
+                    <textarea id="message" name="message" rows="5" maxlength="500"></textarea>
+                    <small class="compteur-caracteres" id="compteur-caracteres">0 / 500 caractères</small>
+                    <small class="erreur" id="erreur-message"></small>
+
+                    <button type="submit">Envoyer ma demande</button>
+                    <p id="message-formulaire" class="message-formulaire" role="status"></p>
+                </form>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== PIED DE PAGE ========== -->
+    <footer>
+        <p>© <span id="annee">2026</span> Cabinet Dime – Avocats et conseils juridiques – Douala</p>
+    </footer>
+
+    <!-- Bouton « retour en haut » : apparaît quand on descend dans la page -->
+    <button id="bouton-haut" class="bouton-haut" aria-label="Retour en haut">↑</button>
+
+</body>
+</html>

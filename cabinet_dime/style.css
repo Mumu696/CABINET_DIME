@@ -1,0 +1,492 @@
+/* =====================================================
+   CABINET DIME — style.css
+   Couleurs : bleu nuit (sérieux) + doré (prestige)
+   Approche Mobile First : d'abord le téléphone,
+   puis la media query en bas adapte aux grands écrans.
+   ===================================================== */
+
+/* 1. Règles générales */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;          /* défilement doux vers les sections */
+}
+
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background-color: #f7f5f0;
+    color: #222222;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: #0f2340;
+}
+
+a {
+    color: #b08d3c;
+}
+
+/* 2. En-tête */
+#entete {
+    background-color: #0f2340;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    flex-wrap: wrap;                  /* le menu passe sous le logo */
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;                 /* l'en-tête reste visible en haut */
+    top: 0;
+    z-index: 10;                      /* au-dessus du reste de la page */
+}
+
+nav {
+    width: 100%;
+}
+
+/* Bouton hamburger (téléphone uniquement) */
+.bouton-menu {
+    background: none;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    font-size: 22px;
+    padding: 4px 12px;
+}
+
+.logo {
+    font-size: 24px;
+}
+
+.logo strong {
+    color: #d4af37;
+}
+
+.symbole {
+    color: #d4af37;
+    font-size: 28px;
+    margin-right: 6px;
+}
+
+/* 3. Menu (Flexbox) : caché sur téléphone tant qu'il n'a pas la classe "ouvert" */
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+}
+
+.menu.ouvert {
+    display: flex;                    /* JavaScript ajoute la classe "ouvert" */
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-family: 'Arial', sans-serif;
+    font-size: 15px;
+    padding: 6px 10px;
+    display: inline-block;
+}
+
+.menu a:hover {
+    color: #d4af37;
+}
+
+/* 4. Bannière d'accueil */
+.banniere {
+    background: linear-gradient(135deg, #0f2340, #24426e);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.banniere h1 {
+    color: white;
+    font-size: 30px;
+    margin-top: 0;
+}
+
+.banniere p {
+    font-size: 18px;
+}
+
+.bouton {
+    display: inline-block;
+    background-color: #d4af37;
+    color: #0f2340;
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+.bouton:hover {
+    background-color: white;
+}
+
+/* 5. Sections */
+.bloc {
+    padding: 30px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+h2 {
+    font-size: 28px;
+    text-align: center;
+}
+
+h2::after {                           /* petit trait doré sous les titres */
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: #d4af37;
+    margin: 10px auto 0;
+}
+
+/* 6. Chiffres clés */
+.chiffres {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.chiffre {
+    background-color: white;
+    border-top: 4px solid #d4af37;
+    padding: 15px;
+    text-align: center;
+}
+
+.chiffre span {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: #0f2340;
+}
+
+/* 7. Cartes (expertises et équipe) */
+.cartes {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.carte, .membre {
+    background-color: white;
+    border: 1px solid #e0dccf;
+    border-left: 5px solid #0f2340;
+    padding: 20px;
+}
+
+.carte h3 {
+    margin-top: 0;
+}
+
+.membre {
+    text-align: center;
+    border-left: 1px solid #e0dccf;
+    border-bottom: 5px solid #d4af37;
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;               /* cercle */
+    background-color: #0f2340;
+    color: #d4af37;
+    font-size: 36px;
+    line-height: 80px;
+    margin: 0 auto;
+}
+
+.role {
+    color: #b08d3c;
+    font-style: italic;
+}
+
+/* 8. Pourquoi nous (aside) */
+.atouts {
+    background-color: #0f2340;
+    color: white;
+    padding: 25px 20px;
+}
+
+.atouts h3 {
+    color: #d4af37;
+    text-align: center;
+    margin-top: 0;
+}
+
+.atouts ul {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.atouts li {
+    margin-bottom: 8px;
+}
+
+/* 9. Contact */
+.contact {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.coordonnees {
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #e0dccf;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #e0dccf;
+}
+
+form h3 {
+    margin-top: 0;
+}
+
+label {
+    font-family: 'Arial', sans-serif;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+input, select, textarea {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #bbbbbb;
+    border-radius: 4px;
+    font-size: 15px;
+    font-family: 'Arial', sans-serif;
+}
+
+button {
+    background-color: #0f2340;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #d4af37;
+    color: #0f2340;
+}
+
+/* 10. Recherche, FAQ, statut, formulaire (éléments gérés par JavaScript) */
+.label-recherche {
+    display: block;
+    margin: 10px 0 5px;
+}
+
+#recherche {
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 20px;
+}
+
+.aucun-resultat {
+    text-align: center;
+    font-style: italic;
+    color: #777777;
+}
+
+.faq {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.question {
+    background-color: white;
+    border: 1px solid #e0dccf;
+    margin-bottom: 10px;
+}
+
+.titre-question {
+    width: 100%;
+    text-align: left;
+    background-color: white;
+    color: #0f2340;
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+    padding: 15px 45px 15px 15px;
+    border-radius: 0;
+    position: relative;
+}
+
+.titre-question::after {              /* le signe + à droite */
+    content: "+";
+    position: absolute;
+    right: 15px;
+    top: 8px;
+    color: #d4af37;
+    font-size: 22px;
+}
+
+.question.ouverte .titre-question::after {
+    content: "−";
+}
+
+.titre-question:hover {
+    background-color: #f7f5f0;
+    color: #0f2340;
+}
+
+.reponse {
+    display: none;                    /* réponse cachée par défaut */
+    padding: 0 15px 10px;
+    border-top: 1px solid #e0dccf;
+}
+
+.question.ouverte .reponse {
+    display: block;                   /* visible quand JavaScript ajoute "ouverte" */
+}
+
+.statut {
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+}
+
+.statut.ouvert {
+    color: #2e7d32;
+}
+
+.statut.ferme {
+    color: #b3261e;
+}
+
+.erreur {
+    color: #b3261e;
+    font-family: 'Arial', sans-serif;
+    margin: -10px 0 12px;
+}
+
+.erreur:empty {
+    display: none;                    /* pas d'espace vide s'il n'y a pas d'erreur */
+}
+
+.champ-invalide {
+    border: 2px solid #b3261e;
+    background-color: #fff5f5;
+}
+
+.compteur-caracteres {
+    color: #777777;
+    font-family: 'Arial', sans-serif;
+    text-align: right;
+    margin: -10px 0 12px;
+}
+
+.message-formulaire {
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.message-formulaire.succes {
+    color: #2e7d32;
+}
+
+.message-formulaire.echec {
+    color: #b3261e;
+}
+
+.bouton-haut {
+    position: fixed;                  /* toujours au même endroit de l'écran */
+    right: 20px;
+    bottom: 20px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #d4af37;
+    color: #0f2340;
+    font-size: 22px;
+    padding: 0;
+    display: none;
+}
+
+.bouton-haut.visible {
+    display: block;                   /* JavaScript ajoute "visible" après 400px */
+}
+
+/* 11. Pied de page */
+footer {
+    background-color: #0a1729;
+    color: #cccccc;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+
+footer a {
+    color: #d4af37;
+}
+
+/* 12. Responsive : écrans d'au moins 768px (tablette, ordinateur) */
+@media (min-width: 768px) {
+    nav {
+        width: auto;
+    }
+    .bouton-menu {
+        display: none;                /* plus besoin du hamburger */
+    }
+    .menu {
+        display: flex;                /* le menu est toujours visible */
+        flex-direction: row;
+        margin-top: 0;
+        gap: 5px;
+    }
+    section {
+        scroll-margin-top: 70px;      /* le titre n'est pas caché sous l'en-tête */
+    }
+    .banniere {
+        padding: 100px 20px;
+    }
+    .banniere h1 {
+        font-size: 42px;
+    }
+    .chiffres {
+        flex-direction: row;
+    }
+    .chiffre {
+        flex: 1;
+    }
+    .cartes {
+        flex-direction: row;
+        flex-wrap: wrap;              /* les cartes passent à la ligne */
+    }
+    .carte {
+        flex: 1 1 30%;                /* 3 cartes par ligne */
+    }
+    .membre {
+        flex: 1;
+    }
+    .contact {
+        flex-direction: row;
+    }
+    .coordonnees {
+        flex: 1;
+    }
+    form {
+        flex: 1.5;
+    }
+}
